@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APCA — Oral Health Myths & Facts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --serif: 'Source Serif 4', 'Georgia', serif;
+    --sans: 'Inter', -apple-system, system-ui, sans-serif;
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --border: #E8E6E1;
+    --border-light: #F0EEEA;
+    --ink: #1A1917;
+    --ink-secondary: #6B6860;
+    --ink-tertiary: #9C9889;
+    --accent: #2D5A3D;
+    --accent-light: #E8F0EB;
+    --myth-red: #A32D2D;
+    --myth-bg: #FDF2F2;
+    --fact-green: #2D6B3F;
+    --fact-bg: #F0F7F2;
+    --tab-active: #2D5A3D;
+    --tab-inactive: transparent;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 24px 80px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  header p {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .legend {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--ink-tertiary);
+  }
+
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .legend .dot-myth { background: var(--myth-red); }
+  .legend .dot-fact { background: var(--fact-green); }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .tab-btn:hover {
+    background: var(--border-light);
+    color: var(--ink);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(45,90,61,0.25);
+  }
+
+  .tab-count {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 1px 7px;
+    margin-left: 6px;
+  }
+
+  .tab-btn:not(.active) .tab-count {
+    background: var(--border-light);
+    color: var(--ink-tertiary);
+  }
+
+  /* Module panels */
+  .module-panel {
+    display: none;
+  }
+
+  .module-panel.visible {
+    display: block;
+  }
+
+  /* Accordion rows */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .table-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: var(--accent-light);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-header-bar h2 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .table-header-bar .badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(45,90,61,0.12);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  .row-card {
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .row-card:last-child {
+    border-bottom: none;
+  }
+
+  .row-trigger {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    font-family: var(--sans);
+  }
+
+  .row-trigger:hover {
+    background: #FAFAF8;
+  }
+
+  .row-trigger .chevron {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: transform 0.25s ease;
+    color: var(--ink-tertiary);
+  }
+
+  .row-card.open .row-trigger .chevron {
+    transform: rotate(90deg);
+    color: var(--accent);
+  }
+
+  .row-summary {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .row-summary .info-text {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .row-card.open .row-summary .info-text {
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+
+  .row-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .score-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px 2px 6px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  .score-pill .bar-mini {
+    width: 32px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  .score-pill .bar-mini-fill {
+    height: 100%;
+    border-radius: 2px;
+  }
+
+  .score-high { background: #ECFDF3; color: #166534; }
+  .score-high .bar-mini-fill { background: #22C55E; }
+  .score-mid { background: #FFF7ED; color: #9A3412; }
+  .score-mid .bar-mini-fill { background: #F97316; }
+  .score-low { background: #F1F5F9; color: #64748B; }
+  .score-low .bar-mini-fill { background: #94A3B8; }
+
+  .row-detail {
+    display: none;
+    padding: 0 20px 20px 54px;
+  }
+
+  .row-card.open .row-detail {
+    display: block;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .detail-card {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .detail-card.myth-card {
+    background: var(--myth-bg);
+    border: 1px solid #F5DADA;
+  }
+
+  .detail-card.fact-card {
+    background: var(--fact-bg);
+    border: 1px solid #C6DFC9;
+  }
+
+  .detail-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .myth-card .detail-label { color: var(--myth-red); }
+  .fact-card .detail-label { color: var(--fact-green); }
+  .myth-card .detail-text { color: #6B2020; }
+  .fact-card .detail-text { color: #1A4D2B; }
+
+  .detail-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+  }
+
+  .rationale-bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #F8F7F5;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .rationale-bar .score-big {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .rationale-bar .score-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-tertiary);
+    margin-bottom: 2px;
+  }
+
+  .score-color-10, .score-color-9 { color: #A32D2D; }
+  .score-color-8, .score-color-7 { color: #BA7517; }
+  .score-color-6, .score-color-5 { color: #378ADD; }
+  .score-color-4, .score-color-3, .score-color-2 { color: #94A3B8; }
+
+  /* "Show all" toggle */
+  .toggle-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    width: 100%;
+  }
+
+  .toggle-all:hover {
+    background: var(--border-light);
+    color: var(--ink);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-tertiary);
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 24px 16px 60px; }
+    header h1 { font-size: 24px; }
+    .tab-btn { font-size: 12px; padding: 8px 10px; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .row-trigger { padding: 12px 14px; }
+    .row-detail { padding: 0 14px 16px 44px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Oral Health Myths & Facts</h1>
+    <p>Key oral health information, common myths, corrections, and relevance ratings for Grade 6 children on a 1–10 scale based on actionability, personal relevance, and age-appropriateness.</p>
+    <div class="legend">
+      <span><span class="dot dot-myth"></span> Common myth</span>
+      <span><span class="dot dot-fact"></span> Evidence-based correction</span>
+    </div>
+  </header>
+
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" role="tab" data-tab="general" aria-selected="true">General<span class="tab-count">6</span></button>
+    <button class="tab-btn" role="tab" data-tab="child" aria-selected="false">Child Health<span class="tab-count">11</span></button>
+    <button class="tab-btn" role="tab" data-tab="pregnancy" aria-selected="false">Pregnancy<span class="tab-count">7</span></button>
+    <button class="tab-btn" role="tab" data-tab="adult" aria-selected="false">Adult & Older<span class="tab-count">8</span></button>
+  </div>
+
+  <!-- General Oral Health -->
+  <div class="module-panel visible" id="panel-general" role="tabpanel">
+    <div class="table-wrap">
+      <div class="table-header-bar">
+        <h2>General Oral Health</h2>
+        <span class="badge">Module 1</span>
+      </div>
+      <div class="row-card" data-score="7">
+        <button class="row-trigger" aria-expanded="false">
+          <span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="row-summary">
+            <div class="info-text">Oral health = overall health. Linked to diabetes, heart disease, respiratory infections.</div>
+            <div class="row-meta">
+              <span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:70%"></span></span>7/10</span>
+            </div>
+          </div>
+        </button>
+        <div class="row-detail">
+          <div class="detail-grid">
+            <div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Dental problems only affect your mouth"</div></div>
+            <div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Gum disease is linked to heart disease, diabetes, and other systemic conditions.</div></div>
+          </div>
+          <div class="rationale-bar"><div><div class="rationale-bar .score-label">Relevance</div><span class="score-big score-color-7">7</span></div><div><div class="score-label">Grade 6 Relevance</div>Builds awareness of mouth-body connection; foundational concept</div></div>
+        </div>
+      </div>
+      <div class="row-card" data-score="9">
+        <button class="row-trigger" aria-expanded="false">
+          <span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="row-summary">
+            <div class="info-text">Tooth decay is the most common chronic childhood disease — 4–5x more common than asthma.</div>
+            <div class="row-meta">
+              <span class="score-pill score-high"><span class="bar-mini"><span class="bar-mini-fill" style="width:90%"></span></span>9/10</span>
+            </div>
+          </div>
+        </button>
+        <div class="row-detail">
+          <div class="detail-grid">
+            <div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Cavities aren't a big deal"</div></div>
+            <div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Untreated decay causes pain, infection, missed school, and can spread beyond the mouth.</div></div>
+          </div>
+          <div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-9">9</span></div><div><div class="score-label">Grade 6 Relevance</div>Directly affects their age group; motivates daily care habits</div></div>
+        </div>
+      </div>
+      <div class="row-card" data-score="4">
+        <button class="row-trigger" aria-expanded="false">
+          <span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="row-summary">
+            <div class="info-text">68.5 million Americans lack dental insurance. Dental care is the most common unmet health need.</div>
+            <div class="row-meta">
+              <span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:40%"></span></span>4/10</span>
+            </div>
+          </div>
+        </button>
+        <div class="row-detail">
+          <div class="detail-grid">
+            <div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Everyone can access dental care if they try"</div></div>
+            <div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Financial, structural, and geographic barriers prevent millions from getting care.</div></div>
+          </div>
+          <div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-4">4</span></div><div><div class="score-label">Grade 6 Relevance</div>Builds empathy but not directly actionable for a 6th grader</div></div>
+        </div>
+      </div>
+      <div class="row-card" data-score="5">
+        <button class="row-trigger" aria-expanded="false">
+          <span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="row-summary">
+            <div class="info-text">~2 million ER visits/year for dental problems. ERs can't treat dental disease.</div>
+            <div class="row-meta">
+              <span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:50%"></span></span>5/10</span>
+            </div>
+          </div>
+        </button>
+        <div class="row-detail">
+          <div class="detail-grid">
+            <div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"The ER can fix dental problems"</div></div>
+            <div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">ERs offer pain relief only, not treatment — at high cost.</div></div>
+          </div>
+          <div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-5">5</span></div><div><div class="score-label">Grade 6 Relevance</div>Good to know in an emergency; reinforces prevention value</div></div>
+        </div>
+      </div>
+      <div class="row-card" data-score="6">
+        <button class="row-trigger" aria-expanded="false">
+          <span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="row-summary">
+            <div class="info-text">Tooth loss declined from 50% to 17% in older adults over 60 years.</div>
+            <div class="row-meta">
+              <span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:60%"></span></span>6/10</span>
+            </div>
+          </div>
+        </button>
+        <div class="row-detail">
+          <div class="detail-grid">
+            <div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Losing teeth is a normal part of aging"</div></div>
+            <div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">With proper care, natural teeth can last a lifetime.</div></div>
+          </div>
+          <div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-6">6</span></div><div><div class="score-label">Grade 6 Relevance</div>Motivating long-term perspective; teeth are worth protecting now</div></div>
+        </div>
+      </div>
+      <div class="row-card" data-score="3">
+        <button class="row-trigger" aria-expanded="false">
+          <span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="row-summary">
+            <div class="info-text">Social determinants drive 40% of health outcomes.</div>
+            <div class="row-meta">
+              <span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:30%"></span></span>3/10</span>
+            </div>
+          </div>
+        </button>
+        <div class="row-detail">
+          <div class="detail-grid">
+            <div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Oral health is just about brushing"</div></div>
+            <div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Income, education, and community resources shape oral health outcomes.</div></div>
+          </div>
+          <div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-3">3</span></div><div><div class="score-label">Grade 6 Relevance</div>Abstract concept; more relevant for older students or community studies</div></div>
+        </div>
+      </div>
+    </div>
+    <button class="toggle-all" data-panel="general">Expand all rows</button>
+  </div>
+
+  <!-- Child Oral Health -->
+  <div class="module-panel" id="panel-child" role="tabpanel">
+    <div class="table-wrap">
+      <div class="table-header-bar">
+        <h2>Child Oral Health</h2>
+        <span class="badge">Module 2</span>
+      </div>
+      <div class="row-card" data-score="6">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Primary teeth support speech, nutrition, self-esteem, and hold space for permanent teeth.</div><div class="row-meta"><span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:60%"></span></span>6/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Baby teeth don't matter"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Untreated decay in baby teeth causes pain, infection, and damages permanent teeth.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-6">6</span></div><div><div class="score-label">Grade 6 Relevance</div>Most 6th graders have lost baby teeth already; useful for helping younger siblings</div></div></div>
+      </div>
+      <div class="row-card" data-score="8">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Caregivers transfer decay-causing bacteria via shared utensils.</div><div class="row-meta"><span class="score-pill score-high"><span class="bar-mini"><span class="bar-mini-fill" style="width:80%"></span></span>8/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"You can't 'catch' cavities"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Oral bacteria transmit person-to-person through shared cups, utensils, and straws.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-8">8</span></div><div><div class="score-label">Grade 6 Relevance</div>Directly relevant — sharing drinks and utensils is common at this age</div></div></div>
+      </div>
+      <div class="row-card" data-score="4">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Dental home should be established by age 1.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:40%"></span></span>4/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Kids don't need a dentist until school"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">AAPD recommends dental visits by age 1 to catch problems early.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-4">4</span></div><div><div class="score-label">Grade 6 Relevance</div>More relevant for parents; helpful if 6th grader has younger siblings</div></div></div>
+      </div>
+      <div class="row-card" data-score="10">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Acid lingers 20–40 minutes per sugar exposure. Frequency matters as much as quantity.</div><div class="row-meta"><span class="score-pill score-high"><span class="bar-mini"><span class="bar-mini-fill" style="width:100%"></span></span>10/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"A little sugar won't hurt"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Frequent snacking gives bacteria constant fuel. Teeth need breaks between exposures.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-10">10</span></div><div><div class="score-label">Grade 6 Relevance</div>Highly actionable — directly impacts snacking and drink choices every day</div></div></div>
+      </div>
+      <div class="row-card" data-score="5">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Supervise brushing until age 6–7.</div><div class="row-meta"><span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:50%"></span></span>5/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Kids can brush well by age 3–4"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Children lack dexterity for effective brushing until about age 6–7.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-5">5</span></div><div><div class="score-label">Grade 6 Relevance</div>Past this stage themselves, but useful for helping younger siblings</div></div></div>
+      </div>
+      <div class="row-card" data-score="9">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Use fluoride toothpaste; "just spit, don't rinse."</div><div class="row-meta"><span class="score-pill score-high"><span class="bar-mini"><span class="bar-mini-fill" style="width:90%"></span></span>9/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Fluoride is not safe for children"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Fluoride is safe and strengthens enamel. Let it stay on teeth by not rinsing.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-9">9</span></div><div><div class="score-label">Grade 6 Relevance</div>Immediately actionable — most kids rinse after brushing; simple habit change</div></div></div>
+      </div>
+      <div class="row-card" data-score="8">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">No juice before 12 months. Limit to 4–8 oz/day. Only 100% fruit juice.</div><div class="row-meta"><span class="score-pill score-high"><span class="bar-mini"><span class="bar-mini-fill" style="width:80%"></span></span>8/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Juice is healthy for kids"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Juice causes weight gain, poor nutrition, and cavities. Whole fruit is better.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-8">8</span></div><div><div class="score-label">Grade 6 Relevance</div>Many 6th graders drink juice daily; directly changes beverage choices</div></div></div>
+      </div>
+      <div class="row-card" data-score="7">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Carbonated water is sugar-free but acidic.</div><div class="row-meta"><span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:70%"></span></span>7/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Sparkling water is fine for teeth"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Acidity in carbonated water can still erode enamel. Plain water is safest.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-7">7</span></div><div><div class="score-label">Grade 6 Relevance</div>Sparkling water is trendy among preteens; good to know the tradeoff</div></div></div>
+      </div>
+      <div class="row-card" data-score="2">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Teething causes fussiness but not systemic illness.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:20%"></span></span>2/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Teething causes fever, colds, and diarrhea"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Teething doesn't cause fever or illness. Those symptoms need separate evaluation.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-2">2</span></div><div><div class="score-label">Grade 6 Relevance</div>Not relevant to their age; applies to infants only</div></div></div>
+      </div>
+      <div class="row-card" data-score="9">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Dried fruit sticks to teeth longer than chocolate.</div><div class="row-meta"><span class="score-pill score-high"><span class="bar-mini"><span class="bar-mini-fill" style="width:90%"></span></span>9/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Dried fruit is better for teeth than candy"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Dried fruit is stickier, clings to teeth, and feeds bacteria longer. Fresh fruit is better.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-9">9</span></div><div><div class="score-label">Grade 6 Relevance</div>Surprising and memorable; directly changes snack choices</div></div></div>
+      </div>
+      <div class="row-card" data-score="8">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Fluoridated tap water protects teeth; bottled water usually lacks fluoride.</div><div class="row-meta"><span class="score-pill score-high"><span class="bar-mini"><span class="bar-mini-fill" style="width:80%"></span></span>8/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Bottled water is better for teeth"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Fluoridated tap water actively strengthens teeth and is cheaper.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-8">8</span></div><div><div class="score-label">Grade 6 Relevance</div>Many families use bottled water; easy switch with real dental benefit</div></div></div>
+      </div>
+    </div>
+    <button class="toggle-all" data-panel="child">Expand all rows</button>
+  </div>
+
+  <!-- Pregnancy -->
+  <div class="module-panel" id="panel-pregnancy" role="tabpanel">
+    <div class="table-wrap">
+      <div class="table-header-bar">
+        <h2>Pregnancy & Women's Oral Health</h2>
+        <span class="badge">Module 3</span>
+      </div>
+      <div class="row-card" data-score="2">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Dental care is safe in all three trimesters.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:20%"></span></span>2/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Dental care is not safe during pregnancy"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">ACOG, ADA, and AAP all confirm dental care is safe throughout pregnancy.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-2">2</span></div><div><div class="score-label">Grade 6 Relevance</div>Not age-relevant; may be useful context for older family members</div></div></div>
+      </div>
+      <div class="row-card" data-score="3">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Pregnancy is a high-risk time for oral health due to hormonal changes.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:30%"></span></span>3/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Pregnancy doesn't affect your teeth"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Hormones increase risk of gingivitis, tooth mobility, dry mouth, and enamel erosion.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-3">3</span></div><div><div class="score-label">Grade 6 Relevance</div>General health literacy; more relevant in later years</div></div></div>
+      </div>
+      <div class="row-card" data-score="3">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Oral infection in pregnancy linked to preterm birth and low birth weight.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:30%"></span></span>3/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Mouth problems can't affect the baby"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Oral infections cause inflammation that may affect pregnancy outcomes.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-3">3</span></div><div><div class="score-label">Grade 6 Relevance</div>Important health literacy but not personally actionable at age 11–12</div></div></div>
+      </div>
+      <div class="row-card" data-score="2">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Pregnancy tumors are benign gingival growths in ~5% of pregnancies.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:20%"></span></span>2/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"A mouth growth during pregnancy means cancer"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">They're benign, caused by hormones, and typically resolve after delivery.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-2">2</span></div><div><div class="score-label">Grade 6 Relevance</div>Not relevant to this age group</div></div></div>
+      </div>
+      <div class="row-card" data-score="7">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">After vomiting, rinse with water and wait 30 min before brushing.</div><div class="row-meta"><span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:70%"></span></span>7/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Brush immediately after vomiting"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Brushing too soon scrubs acid into weakened enamel. Rinse first, wait, then brush.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-7">7</span></div><div><div class="score-label">Grade 6 Relevance</div>Applies anytime someone is sick — useful for stomach bugs, not just pregnancy</div></div></div>
+      </div>
+      <div class="row-card" data-score="2">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Only 33–67% of pregnant women visit the dentist.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:20%"></span></span>2/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"It's normal to lose a tooth per pregnancy"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Tooth loss in pregnancy is from untreated disease, not the pregnancy itself.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-2">2</span></div><div><div class="score-label">Grade 6 Relevance</div>Not personally relevant at this age</div></div></div>
+      </div>
+      <div class="row-card" data-score="3">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Reducing maternal bacteria protects baby's oral health.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:30%"></span></span>3/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Baby's teeth aren't affected by mother's oral health"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Mothers pass bacteria to babies as early as 6 months.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-3">3</span></div><div><div class="score-label">Grade 6 Relevance</div>Interesting science fact; reinforces bacteria transmission concept</div></div></div>
+      </div>
+    </div>
+    <button class="toggle-all" data-panel="pregnancy">Expand all rows</button>
+  </div>
+
+  <!-- Adult & Older Adult -->
+  <div class="module-panel" id="panel-adult" role="tabpanel">
+    <div class="table-wrap">
+      <div class="table-header-bar">
+        <h2>Adult & Older Adult Oral Health</h2>
+        <span class="badge">Module 4</span>
+      </div>
+      <div class="row-card" data-score="6">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">26% of adults have untreated decay. 17% of adults 60+ lost all teeth.</div><div class="row-meta"><span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:60%"></span></span>6/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Adults don't get cavities"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Adults face same risks plus dry mouth from medications and worn restorations.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-6">6</span></div><div><div class="score-label">Grade 6 Relevance</div>Motivating — shows what happens if habits slip; think about parents/grandparents</div></div></div>
+      </div>
+      <div class="row-card" data-score="4">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Dry mouth from medications increases decay risk dramatically.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:40%"></span></span>4/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Dry mouth is just uncomfortable"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Xerostomia significantly increases cavity and gum disease risk.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-4">4</span></div><div><div class="score-label">Grade 6 Relevance</div>Not common at this age; useful if a family member experiences it</div></div></div>
+      </div>
+      <div class="row-card" data-score="5">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Gum disease and diabetes are bidirectionally linked.</div><div class="row-meta"><span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:50%"></span></span>5/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Gum disease and diabetes are unrelated"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Treating gum disease helps blood sugar control and vice versa.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-5">5</span></div><div><div class="score-label">Grade 6 Relevance</div>Useful health literacy; connects to family members with diabetes</div></div></div>
+      </div>
+      <div class="row-card" data-score="6">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Oral cancer: 9th most common, 50% five-year survival, 60% detected late.</div><div class="row-meta"><span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:60%"></span></span>6/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Mouth sores always go away on their own"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Sores lasting 2+ weeks should be evaluated. Early detection saves lives.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-6">6</span></div><div><div class="score-label">Grade 6 Relevance</div>Teaches when to seek help; relevant for awareness of tobacco/vaping risks</div></div></div>
+      </div>
+      <div class="row-card" data-score="5">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">40%+ of adults report mouth pain yearly. May signal domestic violence.</div><div class="row-meta"><span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:50%"></span></span>5/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"If it doesn't hurt much, it's not serious"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Oral pain is common, often underreported, and can indicate serious issues.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-5">5</span></div><div><div class="score-label">Grade 6 Relevance</div>Teaches that pain should be reported, not ignored</div></div></div>
+      </div>
+      <div class="row-card" data-score="2">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Medicare covers almost no dental. Medicaid varies by state.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:20%"></span></span>2/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Medicare covers dental for seniors"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Medicare excludes routine dental. Coverage gaps are significant.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-2">2</span></div><div><div class="score-label">Grade 6 Relevance</div>Insurance policy details are not relevant to 6th graders</div></div></div>
+      </div>
+      <div class="row-card" data-score="3">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Dentures need daily care; gums still need checkups.</div><div class="row-meta"><span class="score-pill score-low"><span class="bar-mini"><span class="bar-mini-fill" style="width:30%"></span></span>3/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Dentures mean no more dentist visits"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Denture wearers still need checkups for oral cancer, gum health, and fit.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-3">3</span></div><div><div class="score-label">Grade 6 Relevance</div>May apply to grandparents; low personal relevance</div></div></div>
+      </div>
+      <div class="row-card" data-score="5">
+        <button class="row-trigger" aria-expanded="false"><span class="chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="row-summary"><div class="info-text">Poor oral health can cause aspiration pneumonia in older adults.</div><div class="row-meta"><span class="score-pill score-mid"><span class="bar-mini"><span class="bar-mini-fill" style="width:50%"></span></span>5/10</span></div></div></button>
+        <div class="row-detail"><div class="detail-grid"><div class="detail-card myth-card"><div class="detail-label">Common Myth</div><div class="detail-text">"Bad teeth can't cause lung problems"</div></div><div class="detail-card fact-card"><div class="detail-label">Correction</div><div class="detail-text">Mouth bacteria can be inhaled into lungs, causing pneumonia.</div></div></div><div class="rationale-bar"><div><div class="score-label">Relevance</div><span class="score-big score-color-5">5</span></div><div><div class="score-label">Grade 6 Relevance</div>Reinforces mouth-body connection; memorable "wow factor" for science class</div></div></div>
+      </div>
+    </div>
+    <button class="toggle-all" data-panel="adult">Expand all rows</button>
+  </div>
+
+  <footer>APCA Oral Health Education Resource</footer>
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+
+      document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('visible'));
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('visible');
+    });
+  });
+
+  // Row accordion
+  document.querySelectorAll('.row-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const card = trigger.closest('.row-card');
+      const wasOpen = card.classList.contains('open');
+      card.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', !wasOpen);
+    });
+  });
+
+  // Toggle all
+  document.querySelectorAll('.toggle-all').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = document.getElementById('panel-' + btn.dataset.panel);
+      const cards = panel.querySelectorAll('.row-card');
+      const allOpen = [...cards].every(c => c.classList.contains('open'));
+
+      cards.forEach(c => {
+        if (allOpen) {
+          c.classList.remove('open');
+          c.querySelector('.row-trigger').setAttribute('aria-expanded', 'false');
+        } else {
+          c.classList.add('open');
+          c.querySelector('.row-trigger').setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      btn.textContent = allOpen ? 'Expand all rows' : 'Collapse all rows';
+    });
+  });
+</script>
+</body>
+</html>
